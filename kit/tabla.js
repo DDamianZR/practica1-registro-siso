@@ -30,7 +30,7 @@ export function crearTabla(cont, { columnas, asinc = false, max = 160, leyenda, 
         const tr = h('tr', { 'data-n': f.n, 'data-tipo': f.tipo, class: `${f.tipo}${i === ver.length - 1 ? ' actual' : ''}` },
           f.celdas.map((v, j) => {
             const c = columnas[j];
-            const bit = v === 0 || v === 1 ? ` b${v}` : '';
+            const bit = j > 0 && !c.sinColor && (v === 0 || v === 1) ? ` b${v}` : ''; // la columna del pulso no es un bit
             return h(j === 0 ? 'th' : 'td', { scope: j === 0 ? 'row' : null, class: `${c.cls || ''}${bit}${c.grupo ? ` g-${c.grupo}` : ''}`, text: String(v ?? '') });
           }));
         if (alMarcar && f.tipo === 'clk') tr.addEventListener('pointerenter', () => { marcar(f.n, false); alMarcar(f.n); });

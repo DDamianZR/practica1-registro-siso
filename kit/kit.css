@@ -88,8 +88,9 @@ input[type="range"] { accent-color: var(--guinda); width: 9rem; }
 .controles { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.8rem; }
 .grupo { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .grupo.fin { margin-left: auto; }
-.vel { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--tenue); }
-.vel output { min-width: 13.5em; color: var(--tinta); }
+.vel { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; font-size: 0.9rem; color: var(--tenue); min-width: 0; }
+.vel output { color: var(--tinta); }
+@media (min-width: 900px) { .vel output { min-width: 13.5em; } }
 .bajo-banco { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; justify-content: space-between; margin-top: 0.8rem; }
 .resumen { margin: 0; font: 500 1.02rem var(--mono); }
 .entradas { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
@@ -209,8 +210,8 @@ tbody tr:last-child > * { border-bottom: 0; }
 .fsm-nombre { font-size: 14px; font-weight: 600; } .fsm-sub { font-size: 9.5px; fill: var(--tenue); } .fsm-nota { font-size: 9.5px; fill: var(--tenue); }
 .fsm-estado.actual circle { fill: var(--alto-suave); stroke: var(--alto); stroke-width: 3; }
 .fsm-trans.activa .fsm-arco { stroke: var(--alto); stroke-width: 2.6; } .fsm-trans.activa .fsm-etq { fill: var(--alto); font-weight: 600; }
-.fsm-trans.corre .fsm-arco { stroke-dasharray: 7 5; animation: corre 0.5s linear; }
-@keyframes corre { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+.fsm-trans.corre .fsm-arco { animation: corre 0.5s linear; }
+@keyframes corre { from { stroke-dasharray: 7 5; stroke-dashoffset: 48; } to { stroke-dasharray: 7 5; stroke-dashoffset: 0; } }
 
 /* Carta de tiempos */
 .carta-desliza { overflow-x: auto; background: var(--sup2); border: 1px solid var(--linea); border-radius: 4px; }
@@ -250,7 +251,8 @@ tbody tr:last-child > * { border-bottom: 0; }
 @media print {
   :root { color-scheme: light; }
   body { background: #fff; font-size: 10.5pt; }
-  .cajetin { position: static; border-bottom: 1.5pt solid #000; } .caj-nav, .caj-extra, .controles, .btn, .serie-form, .bajo-banco .entradas, #demo { display: none !important; }
+  .cajetin { position: static; border-bottom: 1.5pt solid #000; } .caj-nav, .caj-extra, .controles, .btn, .serie-form, .bajo-banco .entradas, #demo, .no-imprime { display: none !important; }
+  .dos { grid-template-columns: 1fr; }
   main { display: block; padding: 0; max-width: none; } .panel { border: 0; padding: 0; margin: 0 0 14pt; break-inside: auto; }
   .tabla-caja, .codigo, .serie { max-block-size: none; block-size: auto; overflow: visible; }
   .codigo, .serie { background: #fff; color: #000; border: 0.5pt solid #999; } .codigo span { color: #000 !important; }

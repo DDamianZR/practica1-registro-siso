@@ -10,6 +10,8 @@ export const escenarios = [
   { nombre: 'reloj automático con el potenciómetro', pasos: [
     ['presionar', 'DATO'], ['pot', 'VEL', 1023], ['esperar', 280], ['soltar', 'DATO'], ['esperar', 160],
     ['pot', 'VEL', 0], ['esperar', 600], ['pot', 'VEL', 500], ['esperar', 2600], ['pulsar', 'CLK'] ] },
+  { nombre: 'acelerar el reloj a medio periodo no suelta pulsos atrasados', pasos: [
+    ['presionar', 'DATO'], ['pot', 'VEL', 30], ['esperar', 1300], ['pot', 'VEL', 1023], ['esperar', 30], ['esperar', 300], ['pot', 'VEL', 200], ['esperar', 700] ] },
   { nombre: 'bits por el monitor serie y reinicio', pasos: [
     ['enviar', '1011'], ['enviar', '0000'], ['enviar', '11c1'], ['reiniciar'], ['enviar', '1'], ['pulsar', 'CLK'] ] },
 ];

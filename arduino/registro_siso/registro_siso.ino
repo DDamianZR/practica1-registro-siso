@@ -28,6 +28,7 @@ bool Q[4] = {0, 0, 0, 0};       // salidas de los flip-flops
 unsigned int pulsos = 0;        // flancos de reloj desde el arranque
 bool latido = false;
 unsigned long tReloj = 0;       // instante del último flanco automático
+unsigned int perAnterior = 0;           // para detectar que cambió la velocidad
 
 // Botón con antirrebote: acepta el cambio de inmediato y luego ignora el pin 30 ms.
 struct Boton { uint8_t pin; bool nivel; unsigned long t; };
@@ -96,6 +97,14 @@ void loop() {
   if (leer(bClk) == 1) flanco(bDato.nivel);     // reloj manual
 
   unsigned int per = periodo();                 // reloj automático
+
+  if (per != perAnterior) {                     // al cambiar la velocidad no se acumulan pulsos atrasados
+
+    perAnterior = per;
+
+    if (per != 0 && millis() - tReloj > per) tReloj = millis() - per;
+
+  }
   if (per == 0) tReloj = millis();
   else if (millis() - tReloj >= per) { tReloj += per; flanco(bDato.nivel); }
 

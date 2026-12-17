@@ -6,8 +6,8 @@ const R = 30;
 export function crearFSM(cont, { w, h, estados, trans, leyenda = 'Diagrama de estados', prefijo = 'f' }) {
   const svg = s('svg', { viewBox: `0 0 ${w} ${h}`, class: 'fsm', role: 'img', 'aria-label': leyenda });
   svg.append(s('defs', {}, [
-    s('marker', { id: `${prefijo}-fl`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, [s('path', { d: 'M0 0L10 5L0 10z', class: 'fsm-punta' })]),
-    s('marker', { id: `${prefijo}-fla`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, [s('path', { d: 'M0 0L10 5L0 10z', class: 'fsm-punta activa' })]),
+    s('marker', { id: `${prefijo}-fl`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerUnits: 'userSpaceOnUse', markerWidth: 10, markerHeight: 10, orient: 'auto-start-reverse' }, [s('path', { d: 'M0 0L10 5L0 10z', class: 'fsm-punta' })]),
+    s('marker', { id: `${prefijo}-fla`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerUnits: 'userSpaceOnUse', markerWidth: 10, markerHeight: 10, orient: 'auto-start-reverse' }, [s('path', { d: 'M0 0L10 5L0 10z', class: 'fsm-punta activa' })]),
   ]));
   const gT = s('g'); const gE = s('g');
   svg.append(gT, gE);
@@ -26,7 +26,7 @@ export function crearFSM(cont, { w, h, estados, trans, leyenda = 'Diagrama de es
       const c1 = [a.x + (R + 46) * Math.cos(a1 - 0.25), a.y + (R + 46) * Math.sin(a1 - 0.25)];
       const c2 = [a.x + (R + 46) * Math.cos(a2 + 0.25), a.y + (R + 46) * Math.sin(a2 + 0.25)];
       d = `M${p1[0]} ${p1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`;
-      lx = a.x + (R + 46) * Math.cos(ang); ly = a.y + (R + 46) * Math.sin(ang) + 4;
+      lx = a.x + (R + 33) * Math.cos(ang); ly = a.y + (R + 33) * Math.sin(ang) + 4;
     } else {
       const dx = b.x - a.x; const dy = b.y - a.y; const L = Math.hypot(dx, dy);
       const nx = -dy / L; const ny = dx / L; // normal

@@ -25,6 +25,7 @@ const igual = (a, b) => {
 
 export function crearSim(modelo, { maxHist = 400, maxSerie = 400 } = {}) {
   let est; let hist; let serie; let n; let acum; let total; let descartadas;
+  let perPrevio = 0;
   const ent = {};
   for (const [id, d] of Object.entries(modelo.entradas)) ent[id] = d.ini ?? 0;
   const oyentes = new Set();
@@ -65,8 +66,15 @@ export function crearSim(modelo, { maxHist = 400, maxSerie = 400 } = {}) {
       previo = v;
     }
     if (!corria) acum = 0; // el reloj automático empieza a contar cuando se habilita
+    ajustarPeriodo();
     if (!hubo) { const v = senales(); if (!igual(previo, v)) registrar({ tipo: 'asinc', n, antes: previo, v, causa }); }
     emitir();
+  }
+
+  // Al cambiar la velocidad del reloj no se acumulan pulsos atrasados: como mucho sale uno enseguida.
+  function ajustarPeriodo() {
+    const per = api.periodo();
+    if (per !== perPrevio) { perPrevio = per; if (per && acum > per) acum = per; }
   }
 
   const api = {
@@ -88,6 +96,7 @@ export function crearSim(modelo, { maxHist = 400, maxSerie = 400 } = {}) {
     reiniciar() {
       est = modelo.inicial(ent);
       n = 0; acum = 0; total = 0; descartadas = false;
+      perPrevio = 0;
       serie = [];
       anotar(modelo.arranque ? modelo.arranque(est, ent) : []);
       hist = [{ tipo: 'ini', n: 0, antes: senales(), v: senales(), causa: 'RESET' }];
@@ -117,6 +126,7 @@ export function crearSim(modelo, { maxHist = 400, maxSerie = 400 } = {}) {
     // Avanza el tiempo simulado y dispara los flancos del reloj automático que toquen.
     avanzar(ms) {
       total += ms;
+      ajustarPeriodo();
       let per = api.periodo();
       if (!per) { acum = 0; return 0; }
       acum += ms;

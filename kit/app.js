@@ -209,7 +209,7 @@ export function iniciarPractica(cfg) {
   const secLogica = seccion('logica', cfg.logica?.titulo || 'Circuito lógico equivalente', [
     cfg.logica?.intro ? h('p', { class: 'intro', html: cfg.logica.intro }) : null,
     cajaLogica,
-    h('p', { class: 'leyenda' }, [h('span', { class: 'muestra n1' }), 'nivel 1', h('span', { class: 'muestra n0' }), 'nivel 0',
+    h('p', { class: 'leyenda' }, [...(cfg.logica?.leyenda === false ? [] : [h('span', { class: 'muestra n1' }), 'nivel 1', h('span', { class: 'muestra n0' }), 'nivel 0']),
       h('span', { class: 'aparte', text: 'Este circuito es el equivalente en hardware; en la práctica lo ejecuta el Arduino.' })]),
     ...(cfg.logica?.extra ? [].concat(cfg.logica.extra(h, tablaSimple)) : []),
   ]);
@@ -264,7 +264,7 @@ export function iniciarPractica(cfg) {
   bImp.addEventListener('click', () => { document.body.classList.add('solo-guia'); print(); });
   addEventListener('afterprint', () => document.body.classList.remove('solo-guia'));
   const secArmado = seccion('armado', 'Guía de conexiones', [
-    h('p', { class: 'intro', html: 'Arma con el Arduino desconectado del USB. Las columnas de la protoboard están numeradas del 1 al 63 y las filas van de la <b>a</b> (abajo) a la <b>j</b> (arriba); el hoyo <code>f12</code> es la fila f, columna 12. Pasa el cursor sobre un paso para verlo resaltado en el plano.' }),
+    h('p', { class: 'intro', html: 'Arma con el Arduino desconectado del USB. Las columnas de la protoboard están numeradas del 1 al 63 y las filas van de la <b>a</b> (abajo) a la <b>j</b> (arriba); el hoyo <code>f12</code> es la fila f, columna 12. <span class="no-imprime">Pasa el cursor sobre un paso para verlo resaltado en el plano.</span>' }),
     cajaPlano,
     h('div', { class: 'dos' }, [
       h('div', {}, [h('h3', { text: 'Pines del Arduino UNO' }), tablaSimple(['Pin', 'Tipo', 'Va a', 'Nota'], hw.pines.map((p) => [`<b class="mono">${p.pin.replace(/^D(\d)/, '$1')}</b>`, p.modo, p.elemento, p.nota || '']))]),
