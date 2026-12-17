@@ -1,9 +1,8 @@
 {
-  "name": "practica-1-dsd",
+  "name": "practica1-registro-siso",
   "private": true,
-  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "cd siso-simulator && npm run dev",
-    "build": "cd siso-simulator && npm install && npm run build"
+    "test": "node --test"
   }
 }
